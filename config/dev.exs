@@ -19,7 +19,7 @@ config :hologram_skeleton, HologramSkeleton.Repo,
 # Binding to loopback ipv4 address prevents access from other machines.
 config :hologram_skeleton, HologramSkeletonWeb.Endpoint,
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
-  http: [ip: {127, 0, 0, 1}, port: 4000],
+  http: [ip: {127, 0, 0, 1}, port: String.to_integer(System.get_env("PORT") || "4000")],
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
@@ -56,7 +56,8 @@ config :hologram_skeleton, HologramSkeletonWeb.Endpoint,
 config :hologram_skeleton, HologramSkeletonWeb.Endpoint,
   live_reload: [
     patterns: [
-      ~r"priv/static/(?!uploads/).*(js|css|png|jpeg|jpg|gif|svg)$",
+      # Without "css": a change to a stylesheet is left to Hologram's live reload alone.
+      ~r"priv/static/(?!uploads/).*(js|png|jpeg|jpg|gif|svg)$",
       ~r"priv/gettext/.*(po)$",
       ~r"lib/hologram_skeleton_web/(controllers|live|components)/.*(ex|heex)$"
     ]

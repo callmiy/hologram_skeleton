@@ -7,6 +7,7 @@ defmodule HologramSkeleton.DefaultLayout do
     <html>
       <head>
         <title>Hologram Skeleton</title>
+        <link rel="stylesheet" href="/css/page.css" />
         <Hologram.UI.Runtime />
       </head>
       <body>
